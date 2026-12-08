@@ -10,26 +10,144 @@
     <style>
 html { 
   scroll-behavior: smooth; 
+h1, h2, p {
+  color: white;
 }
-body {
-  text-align: center; 
-  background: #363636;
-  font-family: Georgia, serif; 
+
+.pitch {
+  position: relative;
+  width: 90%;
+  max-width: 800px;
+  height: 350px;
+  margin: 50px auto;
+  background:
+    linear-gradient(
+      to right,
+      #2e8b57 0%,
+      #2e8b57 49%,
+      white 49%,
+      white 51%,
+      #2e8b57 51%
+    );
+  border: 4px solid white;
+  border-radius: 20px;
+  overflow: hidden;
 }
-p { 
-  font-size: 1.3rem; 
-  line-height: 1.6; 
-  margin-top: 25px; 
-} 
-h1 {
-  font-size: 5rem; 
-  font-weight: normal; 
-  margin-bottom: 20px; 
+
+.vs {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 4rem;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(255,255,255,0.8);
+  animation: pulse 2s infinite;
 }
-h2 {
-  font-size: 4rem; 
-  font-weight: normal; 
-  margin-bottom: 15px; 
+
+.player {
+  position: absolute;
+  bottom: 40px;
+  width: 80px;
+  height: 180px;
+}
+
+.player-left {
+  left: 15%;
+  animation: approach-left 4s ease-in-out infinite alternate;
+}
+
+.player-right {
+  right: 15%;
+  animation: approach-right 4s ease-in-out infinite alternate;
+}
+
+.head {
+  width: 50px;
+  height: 50px;
+  background: #f1c27d;
+  border-radius: 50%;
+  margin: 0 auto;
+}
+
+.body {
+  width: 60px;
+  height: 80px;
+  background: #0066ff;
+  margin: 5px auto;
+  border-radius: 10px;
+}
+
+.player-right .body {
+  background: #ffcc00;
+}
+
+.leg {
+  position: absolute;
+  width: 12px;
+  height: 60px;
+  background: #f1c27d;
+  bottom: 0;
+}
+
+.leg1 {
+  left: 25px;
+  animation: kick1 0.8s infinite alternate;
+}
+
+.leg2 {
+  right: 25px;
+  animation: kick2 0.8s infinite alternate;
+}
+
+@keyframes approach-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(120px);
+  }
+}
+
+@keyframes approach-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+@keyframes kick1 {
+  from {
+    transform: rotate(-15deg);
+    transform-origin: top center;
+  }
+  to {
+    transform: rotate(15deg);
+    transform-origin: top center;
+  }
+}
+
+@keyframes kick2 {
+  from {
+    transform: rotate(15deg);
+    transform-origin: top center;
+  }
+  to {
+    transform: rotate(-15deg);
+    transform-origin: top center;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
 }
     </style>
 
@@ -37,6 +155,8 @@ h2 {
 <h1>Tim Payne vs Vozinha</h1>
 <h2>Social media trend comparison<h2>
 <p>In this web page we'll compare the global searches between these soccer players <br>and analyze patterns between spikes and trend duration.</p>
+vs
+  <img src="https://cdn0.recetasgratis.net/es/posts/0/6/4/ceviche_de_camarones_15460_orig.jpg" ,="" width="400," height="400">
 
   </body>
 </html>
